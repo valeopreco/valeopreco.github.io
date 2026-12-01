@@ -1,0 +1,11 @@
+{
+  "_comentario": "Anúncios do Mercado Livre usados como preço real de cada referência (id sem o prefixo seed-). Use 2 ou 3 anúncios por referência, de lojas oficiais ou vendedores grandes. O código fica na página do anúncio (ex.: MLB1234567890). Referência sem anúncios continua com o preço estimado.",
+  "botijao": [],
+  "tenis": [],
+  "celular": [],
+  "tv": [],
+  "perfume": [],
+  "camiseta": [],
+  "fone": [],
+  "livro": []
+}

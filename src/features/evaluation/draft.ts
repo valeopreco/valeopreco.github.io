@@ -5,6 +5,7 @@ import type { SavedEvaluation } from '@/data/models';
 import { newId } from '@/data/models';
 import { SEED_REFERENCES } from '@/data/seedReferences';
 import { applyIpca, loadIpca } from '@/data/ipca';
+import { applyPrecosReais, loadPrecosReais } from '@/data/precosReais';
 
 export type DraftErrors = Partial<Record<'price' | 'frequencyTimes' | 'uses', string>>;
 
@@ -50,9 +51,17 @@ export function draftToInput(f: DraftForm): { input?: EvaluationInput; errors: D
 
 /** Monta o contexto atual: perfil, metas e referências (padrão + próprias). */
 export async function loadContext(repo: Repository): Promise<EvaluationContext> {
-  const [settings, goals, own, ipca] = await Promise.all([repo.getSettings(), repo.listGoals(), repo.listOwnReferences(), loadIpca()]);
-  // Referências padrão corrigidas pela inflação; as próprias do usuário ficam como ele cadastrou.
-  const ctx: EvaluationContext = { goals, references: [...applyIpca(SEED_REFERENCES, ipca), ...own] };
+  const [settings, goals, own, ipca, reais] = await Promise.all([
+    repo.getSettings(),
+    repo.listGoals(),
+    repo.listOwnReferences(),
+    loadIpca(),
+    loadPrecosReais(),
+  ]);
+  // Referências padrão: preço real do Mercado Livre quando houver, depois corrigido pela inflação.
+  // As próprias do usuário ficam como ele cadastrou.
+  const padrao = applyIpca(applyPrecosReais(SEED_REFERENCES, reais), ipca);
+  const ctx: EvaluationContext = { goals, references: [...padrao, ...own] };
   if (settings.financial) ctx.financial = settings.financial;
   return ctx;
 }

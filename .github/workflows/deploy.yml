@@ -31,6 +31,11 @@ jobs:
       - run: npm test
       - name: Atualizar dados do IPCA (IBGE)
         run: node scripts/ipca.mjs
+      - name: Atualizar preços reais (Mercado Livre)
+        run: node scripts/mercadolivre.mjs
+        env:
+          ML_CLIENT_ID: ${{ secrets.ML_CLIENT_ID }}
+          ML_CLIENT_SECRET: ${{ secrets.ML_CLIENT_SECRET }}
       - name: Build
         run: npm run build
         # Configuração pública de produção fica em .env.production (URL do site e do Supabase, chave anon).

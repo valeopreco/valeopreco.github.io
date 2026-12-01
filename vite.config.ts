@@ -99,7 +99,7 @@ export default defineConfig(({ mode }) => {
       },
       workbox: {
         navigateFallback: 'index.html',
-        globPatterns: ['**/*.{js,css,html,svg,png,woff2,txt}', 'data/ipca.json'],
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2,txt}', 'data/ipca.json', 'data/precos-ml.json'],
       },
     }),
   ],
